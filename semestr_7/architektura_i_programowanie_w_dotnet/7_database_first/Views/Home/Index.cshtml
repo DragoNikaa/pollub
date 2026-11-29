@@ -1,0 +1,25 @@
+﻿@using _7_database_first.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+</div>
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <p><a asp-action="MyOrders">My Orders</a></p>
+}
+
+<div>
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>@item.Email</li>
+        }
+    </ul>
+</div>
